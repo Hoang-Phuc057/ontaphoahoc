@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Hóa Học Hữu Cơ - Đầy Đủ 60 Câu (3 Phần)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eeff 50%, #f5f3ff 100%);
+            min-height: 100vh;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Main Container -->
+    <div id="app" class="w-full max-w-3xl">
+        
+        <!-- START SCREEN -->
+        <div id="start-screen" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-10 text-center fade-in">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-indigo-50 text-indigo-600 mb-5 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Ôn Tập Hóa Học Hữu Cơ (Đầy Đủ 60 Câu)
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
+                Toàn bộ bộ đề gồm <strong>3 phần</strong> đúng nguyên bản tài liệu bạn gửi. Bạn có thể chọn làm tất cả hoặc luyện riêng từng phần.
+            </p>
+
+            <!-- Mode Selection -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto mb-6 text-left">
+                <button onclick="startQuiz('all')" class="flex items-center gap-3.5 p-4 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-700 transition sm:col-span-2">
+                    <span class="w-10 h-10 rounded-xl bg-white/20 font-extrabold text-base flex items-center justify-center shrink-0">60</span>
+                    <div>
+                        <div class="font-bold text-base">Làm toàn bộ đề thi (Cả 3 phần)</div>
+                        <div class="text-xs text-indigo-100">40 Trắc nghiệm + 10 Đúng/Sai + 10 Trả lời ngắn</div>
+                    </div>
+                </button>
+                <button onclick="startQuiz('mcq')" class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 transition">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center shrink-0">40</span>
+                    <div>
+                        <div class="font-bold text-sm text-slate-800">Phần I: Nhiều lựa chọn</div>
+                        <div class="text-xs text-slate-500">Câu 1 – 40</div>
+                    </div>
+                </button>
+                <button onclick="startQuiz('tf')" class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-300 transition">
+                    <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 font-bold text-sm flex items-center justify-center shrink-0">10</span>
+                    <div>
+                        <div class="font-bold text-sm text-slate-800">Phần II: Đúng / Sai</div>
+                        <div class="text-xs text-slate-500">10 câu (40 ý nhỏ)</div>
+                    </div>
+                </button>
+                <button onclick="startQuiz('sa')" class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition sm:col-span-2 sm:w-2/3 sm:mx-auto">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-bold text-sm flex items-center justify-center shrink-0">10</span>
+                    <div>
+                        <div class="font-bold text-sm text-slate-800">Phần III: Trả lời ngắn</div>
+                        <div class="text-xs text-slate-500">Nhập đáp số trực tiếp</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="hidden">
+            <!-- Top Header & Progress -->
+            <div class="bg-white/95 backdrop-blur rounded-2xl shadow-sm border border-indigo-100 p-4 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <button onclick="goHome()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" title="Về trang chủ">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        </button>
+                        <span id="question-counter" class="text-sm font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-lg">
+                            Câu 1 / 60
+                        </span>
+                        <span id="part-badge" class="text-xs font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">
+                            Phần I
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-semibold">
+                        <span class="text-emerald-600 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span id="score-correct">0</span>
+                        </span>
+                        <span class="text-rose-600 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                            <span id="score-wrong">0</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-indigo-100 p-5 sm:p-8 fade-in">
+                <div class="flex items-center gap-2 mb-3">
+                    <span id="topic-badge" class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md"></span>
+                </div>
+                <h2 id="question-text" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed mb-6"></h2>
+
+                <!-- Dynamic Interaction Area -->
+                <div id="interaction-area" class="mb-6"></div>
+
+                <!-- Feedback & Explanation Box -->
+                <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border fade-in">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="shrink-0 mt-0.5"></div>
+                        <div class="flex-1 min-w-0">
+                            <h3 id="feedback-title" class="font-bold text-sm sm:text-base mb-1"></h3>
+                            <p id="feedback-explanation" class="text-xs sm:text-sm leading-relaxed mb-2.5"></p>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md bg-white/80 text-slate-700 border border-slate-200/60">
+                                <span id="feedback-ref"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Footer -->
+                <div class="flex justify-end">
+                    <button id="next-btn" class="hidden w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-2">
+                        <span>Câu tiếp theo</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-10 fade-in">
+            <div class="text-center mb-8">
+                <div id="result-badge" class="inline-flex items-center justify-center w-20 h-20 rounded-full mb-4 text-3xl shadow-inner"></div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Hoàn Thành Bài Ôn Tập!</h2>
+                <p id="result-message" class="text-slate-600 text-sm sm:text-base"></p>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+                <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600" id="final-score">0/0</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Điểm số</div>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl p-4 text-center border border-emerald-100">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600" id="final-correct">0</div>
+                    <div class="text-xs sm:text-sm font-medium text-emerald-700 mt-1">Câu đúng</div>
+                </div>
+                <div class="bg-rose-50 rounded-2xl p-4 text-center border border-rose-100">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-rose-600" id="final-wrong">0</div>
+                    <div class="text-xs sm:text-sm font-medium text-rose-700 mt-1">Câu sai</div>
+                </div>
+            </div>
+
+            <!-- Topic Breakdown -->
+            <div class="mb-8">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3">Thống kê theo chuyên đề</h3>
+                <div id="topic-breakdown" class="space-y-3"></div>
+            </div>
+
+            <!-- Weak Topics Box -->
+            <div id="review-recommendations" class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-8 hidden">
+                <h4 class="font-bold text-amber-900 mb-2">Nội dung bạn cần ôn tập thêm</h4>
+                <ul id="weak-topics-list" class="list-disc list-inside text-sm text-amber-800 space-y-1.5"></ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="goHome()" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-500/20 transition">
+                    Chọn phần khác / Làm lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= FULL 60 QUESTIONS DATA =================
+        const allQuestions = [
+            // ---------- PHẦN I: 40 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN ----------
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 1', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 1. Hóa học hữu cơ là ngành hóa học chuyên nghiên cứu về',
+                options: ['các hợp chất có trong cơ thể sống.', 'các hợp chất có trong tự nhiên.', 'các hợp chất hữu cơ.', 'tất cả các hợp chất của nguyên tố carbon.'],
+                correct: 2,
+                explanation: 'Hóa học hữu cơ là ngành hóa học chuyên nghiên cứu về các hợp chất hữu cơ (trừ một số hợp chất vô cơ chứa C như CO, CO2, muối carbonate, carbide, cyanide...).'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 2', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 2. Thành phần nguyên tố trong phân tử hợp chất hữu cơ',
+                options: ['nhất thiết phải có carbon, thường có hydrogen, hay gặp oxygen, nitrogen, halogen, sulfur, phosphorus,...', 'luôn chỉ gồm hai nguyên tố là carbon và hydrogen.', 'nhất thiết phải có carbon và oxygen.', 'bao gồm tất cả các nguyên tố hóa học trong bảng tuần hoàn.'],
+                correct: 0,
+                explanation: 'Hợp chất hữu cơ nhất thiết phải chứa carbon, thường có hydrogen và hay gặp O, N, halogen, S, P...'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 3', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 3. Dãy các chất nào sau đây đều là hợp chất hữu cơ?',
+                options: ['CH3Cl, C6H5Br, C2H5OH, CH3COOH.', 'Al4C3, NaCN, CO2, CaCO3.', 'CH4, C2H2, CO, K2CO3.', 'C6H12O6, NaHCO3, CH3NH2, C6H6.'],
+                correct: 0,
+                explanation: 'CH3Cl, C6H5Br, C2H5OH, CH3COOH đều là hợp chất hữu cơ. Các đáp án còn lại chứa các chất vô cơ như Al4C3, NaCN, CO2, CaCO3, CO, K2CO3, NaHCO3.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 4', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 4. Cho các chất: CaC2, CO2, HCOOH, C2H6O, CH3COOH, CH3Cl, NaCl, K2CO3, NaCN. Số hợp chất hữu cơ trong dãy trên là',
+                options: ['3.', '4.', '5.', '6.'],
+                correct: 1,
+                explanation: '4 hợp chất hữu cơ gồm: HCOOH, C2H6O, CH3COOH, CH3Cl.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 5', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 5. Liên kết hóa học chủ yếu trong phân tử các hợp chất hữu cơ là',
+                options: ['liên kết ion.', 'liên kết cộng hóa trị.', 'liên kết kim loại.', 'liên kết hydrogen.'],
+                correct: 1,
+                explanation: 'Liên kết hóa học chủ yếu trong phân tử hợp chất hữu cơ là liên kết cộng hóa trị.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 6', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 6. So với các hợp chất vô cơ, đa số các hợp chất hữu cơ thường có',
+                options: ['nhiệt độ nóng chảy, nhiệt độ sôi cao và tan tốt trong nước.', 'độ bền nhiệt cao, khó cháy và phản ứng xảy ra rất nhanh.', 'nhiệt độ nóng chảy, nhiệt độ sôi thấp, dễ cháy và kém bền với nhiệt.', 'khả năng dẫn điện tốt ở trạng thái rắn và dung dịch.'],
+                correct: 2,
+                explanation: 'Đa số hợp chất hữu cơ có nhiệt độ nóng chảy, nhiệt độ sôi thấp, dễ cháy và kém bền với nhiệt.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 7', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 7. Dựa vào thành phần nguyên tố, hợp chất hữu cơ được phân thành hai loại chính là',
+                options: ['hydrocarbon và dẫn xuất của hydrocarbon.', 'hợp chất mạch hở và hợp chất mạch vòng.', 'hợp chất no và hợp chất không no.', 'hợp chất đơn chức và hợp chất đa chức.'],
+                correct: 0,
+                explanation: 'Dựa vào thành phần nguyên tố, hợp chất hữu cơ gồm hydrocarbon và dẫn xuất của hydrocarbon.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 8', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 8. Chất nào sau đây thuộc loại hydrocarbon?',
+                options: ['C2H5OH.', 'CH3Cl.', 'C6H6.', 'CH3COOH.'],
+                correct: 2,
+                explanation: 'C6H6 chỉ chứa hai nguyên tố carbon và hydrogen nên thuộc loại hydrocarbon.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 9', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 9. Cho các chất: C3H6 (1), C7H6O2 (2), CCl4 (3), C18H38 (4), C6H7N (5), C4H4S (6). Những chất thuộc loại dẫn xuất của hydrocarbon là',
+                options: ['(1), (4).', '(2), (3), (5), (6).', '(1), (2), (4).', '(2), (3), (4), (5).'],
+                correct: 1,
+                explanation: 'Các chất (2), (3), (5), (6) ngoài C, H còn chứa O, Cl, N, S nên là dẫn xuất của hydrocarbon.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 10', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 10. Nhóm chức là nguyên tử hoặc nhóm nguyên tử trong phân tử hợp chất hữu cơ',
+                options: ['quyết định khối lượng phân tử của hợp chất.', 'gây ra những tính chất hóa học đặc trưng của hợp chất hữu cơ.', 'chỉ chứa các nguyên tố phi kim có độ âm điện nhỏ.', 'làm cho hợp chất hữu cơ dễ tan trong dung môi không phân cực.'],
+                correct: 1,
+                explanation: 'Nhóm chức gây ra những tính chất hóa học đặc trưng của hợp chất hữu cơ.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 11', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 11. Nhóm chức đặc trưng của hợp chất alcohol (như CH3CH2OH) và carboxylic acid (như CH3COOH) lần lượt là',
+                options: ['–OH và –COOH.', '–CHO và –COO–.', '–O– và –COOH.', '–OH và –CHO.'],
+                correct: 0,
+                explanation: 'Alcohol có nhóm chức –OH và carboxylic acid có nhóm chức –COOH.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 12', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 12. Hợp chất hữu cơ X có công thức cấu tạo CH3–CO–CH2–CH3 thuộc loại hợp chất nào sau đây?',
+                options: ['Aldehyde.', 'Ketone.', 'Ester.', 'Ether.'],
+                correct: 1,
+                explanation: 'X chứa nhóm –CO– liên kết với 2 gốc hydrocarbon nên thuộc loại ketone.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 13', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 13. Trên phổ hồng ngoại (IR) của một hợp chất hữu cơ, trục hoành và trục tung lần lượt biểu diễn',
+                options: ['cường độ tương đối (%) và tỉ số m/z.', 'số sóng (cm⁻¹) và độ truyền qua (%).', 'thời gian lưu (phút) và độ hấp thụ.', 'nhiệt độ (°C) và khối lượng mẫu (mg).'],
+                correct: 1,
+                explanation: 'Trục hoành phổ IR là số sóng (cm⁻¹), trục tung là độ truyền qua (%).'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 14', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 14. Trên phổ hồng ngoại (IR) của ethanol (CH3CH2OH), tín hiệu hấp thụ tù, rộng đặc trưng cho liên kết O–H (có liên kết hydrogen) nằm trong khoảng số sóng nào?',
+                options: ['1750 – 1715 cm⁻¹.', '2830 – 2695 cm⁻¹.', '3500 – 3200 cm⁻¹.', '1715 – 1666 cm⁻¹.'],
+                correct: 2,
+                explanation: 'Liên kết O–H (alcohol) hấp thụ mạnh, tù và rộng trong khoảng 3500 – 3200 cm⁻¹.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 15', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 15. Phổ hồng ngoại của butanal (CH3CH2CH2CHO) có tín hiệu hấp thụ mạnh ở số sóng 1731 cm⁻¹ và tín hiệu ở 2827 cm⁻¹, 2725 cm⁻¹. Tín hiệu ở 1731 cm⁻¹ đặc trưng cho liên kết nào?',
+                options: ['O–H (alcohol).', 'C=O (aldehyde).', 'N–H (amine).', 'C–O (ether).'],
+                correct: 1,
+                explanation: 'Tín hiệu hấp thụ mạnh ở 1731 cm⁻¹ đặc trưng cho liên kết C=O của nhóm aldehyde (–CHO).'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 16', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 16. Hợp chất X có công thức phân tử C5H10O, trên phổ IR không có tín hiệu hấp thụ ở vùng 3500 – 3200 cm⁻¹ nhưng có vân hấp thụ mạnh ở 1700 cm⁻¹ (không có pic đặc trưng C–H aldehyde ở 2830 – 2695 cm⁻¹). X thuộc loại hợp chất',
+                options: ['alcohol.', 'ketone.', 'carboxylic acid.', 'ether.'],
+                correct: 1,
+                explanation: 'Không có O–H, có C=O mạnh ở 1700 cm⁻¹ và không có C–H aldehyde nên X là ketone.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 17', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 17. Phương pháp chưng cất dùng để tách biệt và tinh chế các chất dựa vào sự khác nhau về',
+                options: ['nhiệt độ sôi của các chất trong hỗn hợp ở một áp suất nhất định.', 'độ tan của các chất trong hai dung môi không trộn lẫn.', 'khả năng hấp phụ khác nhau của các chất trên pha tĩnh.', 'sự thay đổi độ tan của chất rắn theo nhiệt độ.'],
+                correct: 0,
+                explanation: 'Chưng cất dựa trên sự khác nhau về nhiệt độ sôi của các chất lỏng ở một áp suất nhất định.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 18', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 18. Trong thí nghiệm chưng cất ethanol từ dung dịch ethanol – nước, vai trò của ống sinh hàn nước là',
+                options: ['cung cấp nhiệt để hỗn hợp sôi đều hơn.', 'hấp thụ tạp chất màu có trong rượu.', 'làm lạnh để ngưng tụ pha hơi thành pha lỏng.', 'ngăn không cho hỗn hợp sôi trào lên nhiệt kế.'],
+                correct: 2,
+                explanation: 'Ống sinh hàn có vai trò làm lạnh để ngưng tụ hơi chất lỏng thành dạng lỏng.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 19', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 19. Khi chưng cất hỗn hợp ethanol (ts = 78,3 °C) và nước (ts = 100 °C), chất nào bay hơi trước và thu được nhiều hơn ở phần cất đầu?',
+                options: ['Nước.', 'Ethanol.', 'Cả hai bay hơi như nhau.', 'Không chất nào bay hơi.'],
+                correct: 1,
+                explanation: 'Ethanol có nhiệt độ sôi thấp hơn nên bay hơi trước và thu được nhiều hơn ở phần cất đầu.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 20', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 20. Phương pháp chiết dùng để tách biệt và tinh chế hỗn hợp các chất dựa vào',
+                options: ['sự chênh lệch nhiệt độ sôi của các chất lỏng.', 'sự hòa tan khác nhau của các chất trong hai môi trường không trộn lẫn vào nhau.', 'độ tan khác nhau của chất rắn khi làm lạnh dung dịch bão hòa.', 'khối lượng riêng khác nhau của các chất khí.'],
+                correct: 1,
+                explanation: 'Chiết dựa vào sự hòa tan khác nhau của các chất trong hai môi trường không trộn lẫn vào nhau.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 21', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 21. Trong thí nghiệm tách β-carotene từ nước ép cà rốt bằng dung môi hexane, hỗn hợp sau khi lắc đều và để yên trong phễu chiết tách thành hai lớp. Phát biểu nào sau đây đúng?',
+                options: ['Lớp hexane ở phía trên chuyển sang màu vàng cam do hòa tan tốt β-carotene.', 'β-carotene tan tốt trong nước nên nằm ở lớp dưới.', 'Thí nghiệm này áp dụng phương pháp kết tinh lại.', 'Nước và hexane trộn lẫn hoàn toàn vào nhau tạo dung dịch đồng nhất.'],
+                correct: 0,
+                explanation: 'Hexane nhẹ hơn nước, nằm ở lớp trên và hòa tan tốt β-carotene nên có màu vàng cam.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 22', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 22. Cách làm nào sau đây trong đời sống áp dụng phương pháp chiết lỏng – rắn?',
+                options: ['Làm đường cát, đường phèn từ nước mía.', 'Làm muối ăn từ nước biển trên ruộng muối.', 'Ngâm rượu thuốc, pha trà bằng nước sôi, sắc thuốc bắc.', 'Nấu rượu gạo thủ công.'],
+                correct: 2,
+                explanation: 'Ngâm rượu thuốc, pha trà, sắc thuốc bắc là ứng dụng của chiết lỏng – rắn.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 23', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 23. Phương pháp kết tinh dùng để tách và tinh chế các chất rắn dựa vào nguyên tắc nào?',
+                options: ['Sự khác nhau về nhiệt độ nóng chảy của các kim loại.', 'Độ tan khác nhau của các chất và sự thay đổi độ tan của chúng theo nhiệt độ.', 'Sự phân bố khác nhau giữa pha động và pha tĩnh.', 'Khả năng thăng hoa của các chất hữu cơ.'],
+                correct: 1,
+                explanation: 'Kết tinh dựa trên độ tan khác nhau của chất rắn và sự thay đổi độ tan theo nhiệt độ.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 24', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 24. Trong quy trình tinh chế đường đỏ thành đường trắng, người ta thêm than hoạt tính vào dung dịch đường đỏ đun nóng nhằm mục đích gì?',
+                options: ['Làm tăng độ ngọt của đường.', 'Hấp phụ các chất màu và tạp chất bẩn.', 'Làm giảm nhiệt độ sôi của nước.', 'Tạo mầm kết tinh nhanh hơn.'],
+                correct: 1,
+                explanation: 'Than hoạt tính dùng để hấp phụ các chất màu và tạp chất bẩn.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 25', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 25. Sắp xếp các bước tách dầu ăn ra khỏi hỗn hợp dầu ăn và nước bằng phương pháp chiết lỏng – lỏng: (1) Mở nắp phễu chiết; (2) Mở khóa phễu từ từ thu nước; (3) Lắc đều hỗn hợp rót vào phễu; (4) Đặt phễu lên giá và khóa phễu; (5) Đậy nắp, để yên tách hai lớp.',
+                options: ['(4) → (3) → (5) → (1) → (2).', '(2) → (3) → (5) → (1) → (4).', '(4) → (1) → (5) → (3) → (2).', '(3) → (4) → (1) → (2) → (5).'],
+                correct: 0,
+                explanation: 'Thứ tự đúng: Đặt phễu & khóa (4) → Rót hỗn hợp (3) → Đậy nắp để yên tách lớp (5) → Mở nắp (1) → Mở khóa thu nước (2).'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 26', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 26. Phương pháp sắc kí cột thường được ứng dụng hiệu quả nhất để tách biệt',
+                options: ['hỗn hợp nước và dầu ăn với lượng lớn.', 'muối ăn ra khỏi nước biển.', 'các chất hữu cơ có hàm lượng nhỏ và khó tách ra khỏi nhau.', 'ethanol ra khỏi hỗn hợp với nước.'],
+                correct: 2,
+                explanation: 'Sắc kí cột hiệu quả nhất khi tách các chất hữu cơ có hàm lượng nhỏ và khó tách.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 27', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 27. Trong phương pháp sắc kí cột, pha động và pha tĩnh lần lượt là',
+                options: ['dung môi (kèm mẫu chất di chuyển qua cột) và chất rắn dạng bột có diện tích bề mặt lớn.', 'chất rắn dạng bột và khí trơ.', 'chất lỏng không phân cực và chất lỏng phân cực.', 'cột thủy tinh và bình hứng dịch chiết.'],
+                correct: 0,
+                explanation: 'Pha động là dung môi di chuyển qua cột; pha tĩnh là chất rắn dạng bột có diện tích bề mặt lớn.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 28', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 28. Công thức phân tử của hợp chất hữu cơ cho ta biết',
+                options: ['trật tự liên kết giữa các nguyên tử trong phân tử.', 'thành phần nguyên tố và số lượng nguyên tử của mỗi nguyên tố trong phân tử.', 'cấu trúc không gian ba chiều của phân tử.', 'tính chất hóa học đặc trưng của nhóm chức.'],
+                correct: 1,
+                explanation: 'Công thức phân tử cho biết thành phần nguyên tố và số lượng nguyên tử của mỗi nguyên tố.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 29', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 29. Vitamin A (retinol) có công thức phân tử C20H30O. Công thức đơn giản nhất của vitamin A là',
+                options: ['C4H6O.', 'C2H3O.', 'C20H30O.', 'C10H15O.'],
+                correct: 2,
+                explanation: 'Ước chung lớn nhất của 20, 30 và 1 là 1 nên công thức đơn giản nhất vẫn là C20H30O.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 30', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 30. Chất hữu cơ X có công thức phân tử C4H8O2. Công thức đơn giản nhất của X là',
+                options: ['C4H8O2.', 'C2H4O.', 'CH2O.', 'C2H4O2.'],
+                correct: 1,
+                explanation: 'Chia các chỉ số 4:8:2 cho 2 được C2H4O.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 31', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 31. Trên phổ khối lượng (MS) của một hợp chất hữu cơ, phân tử khối của chất thường được xác định thông qua giá trị m/z của',
+                options: ['pic có cường độ tương đối lớn nhất (100%).', 'pic có giá trị m/z nhỏ nhất.', 'pic ion phân tử [M+] (thường có giá trị m/z lớn nhất).', 'trung bình cộng tất cả các pic trên phổ.'],
+                correct: 2,
+                explanation: 'Phân tử khối tương ứng với giá trị m/z của pic ion phân tử [M+].'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 32', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 32. Cho phổ khối lượng của pentane có các tín hiệu tại m/z = 29, 43 (cao nhất), 57 và 72. Phân tử khối của pentane là',
+                options: ['29.', '43.', '57.', '72.'],
+                correct: 3,
+                explanation: 'Pic ion phân tử [M+] có giá trị m/z lớn nhất là 72.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 33', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 33. Hợp chất hữu cơ Y có công thức đơn giản nhất là CH2O và tỉ khối hơi của Y so với hydrogen (H2) bằng 30. Công thức phân tử của Y là',
+                options: ['CH2O.', 'C2H4O2.', 'C3H6O3.', 'C4H8O4.'],
+                correct: 1,
+                explanation: 'M_Y = 30 × 2 = 60. (CH2O)n = 30n = 60 → n = 2 → C2H4O2.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 34', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 34. Eugenol (trong tinh dầu hương nhu) có 73,17% C; 7,31% H; còn lại là O. Phân tử khối của eugenol là 164. Công thức phân tử của eugenol là',
+                options: ['C10H12O2.', 'C9H10O2.', 'C10H14O.', 'C8H8O3.'],
+                correct: 0,
+                explanation: '%O = 19,52%. C = 164×0,7317/12 ≈ 10; H = 164×0,0731/1 ≈ 12; O = 164×0,1952/16 ≈ 2 → C10H12O2.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 35', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 35. Nội dung nào sau đây KHÔNG thuộc thuyết cấu tạo hóa học của Butlerov?',
+                options: ['Trong phân tử chất hữu cơ, các nguyên tử liên kết với nhau đúng hóa trị và theo một trật tự nhất định.', 'Trong phân tử chất hữu cơ, carbon luôn có hóa trị IV và có thể liên kết với nhau tạo thành mạch carbon.', 'Tính chất của các chất chỉ phụ thuộc vào thành phần phân tử mà không phụ thuộc vào cấu tạo hóa học.', 'Các nguyên tử trong phân tử có ảnh hưởng qua lại lẫn nhau.'],
+                correct: 2,
+                explanation: 'Tính chất của các chất phụ thuộc vào cả thành phần phân tử lẫn cấu tạo hóa học.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 36', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 36. Trong phân tử hợp chất hữu cơ, các nguyên tử carbon liên kết trực tiếp với nhau tạo thành các dạng mạch carbon là',
+                options: ['mạch hở không phân nhánh, mạch hở phân nhánh và mạch vòng.', 'mạch thẳng và mạch ion.', 'mạch đơn và mạch kép.', 'mạch đối xứng và mạch bất đối xứng.'],
+                correct: 0,
+                explanation: '3 dạng mạch carbon: mạch hở không phân nhánh, mạch hở phân nhánh và mạch vòng.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 37', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 37. Đồng phân là hiện tượng các hợp chất hữu cơ',
+                options: ['có cấu tạo tương tự nhau nhưng thành phần phân tử hơn kém nhau một hay nhiều nhóm CH2.', 'khác nhau nhưng có cùng công thức phân tử.', 'có cùng công thức đơn giản nhất nhưng khác nhau về phân tử khối.', 'có cùng tính chất vật lí nhưng khác nhau về tính chất hóa học.'],
+                correct: 1,
+                explanation: 'Đồng phân là các chất khác nhau nhưng có cùng công thức phân tử.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 38', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 38. Cặp chất nào sau đây là đồng phân cấu tạo của nhau?',
+                options: ['CH3OH và C2H5OH.', 'CH3–CH2–OH và CH3–O–CH3.', 'CH4 và C2H6.', 'CH3–CH2–Cl và CH3–CH2–OH.'],
+                correct: 1,
+                explanation: 'CH3–CH2–OH và CH3–O–CH3 đều có CTPT C2H6O nhưng khác nhau về cấu tạo.'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 39', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 39. Số đồng phân cấu tạo mạch hở ứng với công thức phân tử C4H10 và C3H8O lần lượt là',
+                options: ['2 và 3.', '2 và 2.', '3 và 3.', '4 và 3.'],
+                correct: 0,
+                explanation: 'C4H10 có 2 đồng phân; C3H8O có 3 đồng phân (2 alcohol, 1 ether).'
+            },
+            {
+                type: 'mcq', part: 'Phần I', ref: 'Phần I - Câu 40', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 40. Dãy chất nào sau đây gồm các chất thuộc cùng một dãy đồng đẳng?',
+                options: ['CH3OH, C2H5OH, C3H7OH.', 'CH3OCH3, C2H5OH, C3H7OH.', 'CH4, C2H4, C3H6.', 'CH3COOH, HCOOCH3, C2H5COOH.'],
+                correct: 0,
+                explanation: 'CH3OH, C2H5OH, C3H7OH cùng là alcohol no, đơn chức, mạch hở, hơn kém nhau nhóm CH2.'
+            },
+
+            // ---------- PHẦN II: 10 CÂU ĐÚNG / SAI ----------
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 1', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 1. Xét khái niệm và đặc điểm chung của hợp chất hữu cơ:',
+                statements: [
+                    { text: 'a) Tất cả các hợp chất chứa nguyên tố carbon đều là hợp chất hữu cơ.', answer: false },
+                    { text: 'b) Trong phân tử hợp chất hữu cơ, liên kết hóa học chủ yếu là liên kết cộng hóa trị.', answer: true },
+                    { text: 'c) Các hợp chất hữu cơ thường có nhiệt độ nóng chảy, nhiệt độ sôi thấp và dễ cháy hơn các chất vô cơ.', answer: true },
+                    { text: 'd) Phản ứng hóa học của các hợp chất hữu cơ thường xảy ra rất nhanh và chỉ tạo ra một sản phẩm duy nhất.', answer: false }
+                ],
+                explanation: 'a) Sai (trừ CO, CO2, muối carbonate, carbide...). b) Đúng. c) Đúng. d) Sai (phản ứng hữu cơ thường chậm, không hoàn toàn và tạo nhiều sản phẩm).'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 2', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 2. Cho dãy các chất sau: CH4, CO2, C2H5OH, NaHCO3, CH3Cl, C6H6, Al4C3, CH3COOH.',
+                statements: [
+                    { text: 'a) Có 5 chất trong dãy trên thuộc loại hợp chất hữu cơ.', answer: true },
+                    { text: 'b) Các chất CH4 và C6H6 thuộc loại hydrocarbon.', answer: true },
+                    { text: 'c) Các chất C2H5OH, CH3Cl, CH3COOH thuộc loại dẫn xuất của hydrocarbon.', answer: true },
+                    { text: 'd) CO2, NaHCO3 và Al4C3 là các hợp chất vô cơ có chứa carbon.', answer: true }
+                ],
+                explanation: 'Cả 4 phát biểu đều đúng: 5 chất hữu cơ là CH4, C2H5OH, CH3Cl, C6H6, CH3COOH.'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 3', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 3. Xét các nhóm chức cơ bản và ứng dụng của phổ hồng ngoại (IR) trong nghiên cứu cấu tạo hợp chất hữu cơ:',
+                statements: [
+                    { text: 'a) Nhóm chức là nguyên tử hoặc nhóm nguyên tử gây ra những tính chất hóa học đặc trưng của hợp chất hữu cơ.', answer: true },
+                    { text: 'b) Hai chất dimethyl ether (CH3–O–CH3) và ethanol (CH3–CH2–OH) có cùng công thức phân tử nhưng khác nhóm chức nên tính chất hóa học khác nhau.', answer: true },
+                    { text: 'c) Phương pháp phổ hồng ngoại (IR) giúp xác định chính xác phân tử khối của hợp chất hữu cơ.', answer: false },
+                    { text: 'd) Dựa vào số sóng hấp thụ đặc trưng trên phổ IR, có thể dự đoán sự có mặt của các nhóm chức như –OH, C=O, –NH2.', answer: true }
+                ],
+                explanation: 'c) Sai vì xác định phân tử khối là nhiệm vụ của phổ khối lượng (MS), không phải phổ IR.'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 4', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 4. Một hợp chất hữu cơ X có CTPT C3H6O. Khi đo phổ IR của X thấy có tín hiệu hấp thụ mạnh ở số sóng 1740 cm⁻¹ và tín hiệu ở 2710 cm⁻¹, không có tín hiệu tù ở vùng 3500 – 3200 cm⁻¹.',
+                statements: [
+                    { text: 'a) Trong phân tử X không có nhóm chức –OH (alcohol).', answer: true },
+                    { text: 'b) Tín hiệu ở 1740 cm⁻¹ đặc trưng cho liên kết C=O.', answer: true },
+                    { text: 'c) Tín hiệu ở 2710 cm⁻¹ đặc trưng cho liên kết C–H của nhóm aldehyde (–CHO).', answer: true },
+                    { text: 'd) Công thức cấu tạo của X là CH3–CO–CH3 (acetone).', answer: false }
+                ],
+                explanation: 'd) Sai vì X có tín hiệu C–H aldehyde ở 2710 cm⁻¹ nên X là CH3–CH2–CHO (propanal), không phải acetone.'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 5', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 5. Xét phương pháp chưng cất và phương pháp chiết trong tách biệt, tinh chế hợp chất hữu cơ:',
+                statements: [
+                    { text: 'a) Chưng cất là phương pháp tách các chất lỏng dựa vào sự khác nhau về nhiệt độ sôi của chúng ở một áp suất nhất định.', answer: true },
+                    { text: 'b) Khi chưng cất hỗn hợp ethanol (ts = 78,3 °C) và nước (ts = 100 °C), nước sẽ bay hơi trước ethanol.', answer: false },
+                    { text: 'c) Chiết lỏng – lỏng dùng để tách các chất dựa vào sự hòa tan khác nhau của chúng trong hai dung môi không trộn lẫn vào nhau.', answer: true },
+                    { text: 'd) Khi mở khóa phễu chiết để thu lớp chất lỏng phía dưới, cần mở nắp phễu chiết để cân bằng áp suất.', answer: true }
+                ],
+                explanation: 'b) Sai vì ethanol có nhiệt độ sôi thấp hơn (78,3 °C) nên bay hơi trước nước.'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 6', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 6. Xét phương pháp kết tinh và phương pháp sắc kí cột:',
+                statements: [
+                    { text: 'a) Kết tinh dùng để tách và tinh chế các chất rắn dựa vào độ tan khác nhau và sự thay đổi độ tan theo nhiệt độ.', answer: true },
+                    { text: 'b) Để thu được đường tinh thể từ dung dịch đường bão hòa, người ta đun cạn hoàn toàn dung dịch đến khô.', answer: false },
+                    { text: 'c) Trong phương pháp sắc kí cột, pha tĩnh là chất rắn dạng bột có diện tích bề mặt lớn, pha động là dung môi di chuyển qua cột.', answer: true },
+                    { text: 'd) Sắc kí cột thích hợp để tách các chất hữu cơ có hàm lượng nhỏ và có cấu tạo gần giống nhau.', answer: true }
+                ],
+                explanation: 'b) Sai vì kết tinh đường bằng cách cô đặc rồi để nguội cho đường kết tinh tách ra, không đun cạn đến khô.'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 7', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 7. Xét các loại công thức biểu diễn hợp chất hữu cơ và phương pháp phổ khối lượng (MS):',
+                statements: [
+                    { text: 'a) Công thức tổng quát cho biết thành phần định tính các nguyên tố có trong phân tử hợp chất hữu cơ.', answer: true },
+                    { text: 'b) Công thức đơn giản nhất cho biết số lượng chính xác từng nguyên tử trong một phân tử.', answer: false },
+                    { text: 'c) Acetylene (C2H2) và benzene (C6H6) có cùng công thức đơn giản nhất là CH.', answer: true },
+                    { text: 'd) Trên phổ khối lượng (MS) của ethanol (C2H6O), pic ion phân tử [M+] xuất hiện ở giá trị m/z = 46.', answer: true }
+                ],
+                explanation: 'b) Sai vì công thức đơn giản nhất chỉ cho biết tỉ lệ tối giản về số lượng nguyên tử, không phải số lượng chính xác.'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 8', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 8. Camphor có 78,94% C; 10,53% H và 10,53% O. Phổ MS cho pic ion phân tử [M+] ở m/z = 152.',
+                statements: [
+                    { text: 'a) Phân tử khối của camphor bằng 152.', answer: true },
+                    { text: 'b) Công thức đơn giản nhất của camphor là C10H16O.', answer: true },
+                    { text: 'c) Công thức phân tử của camphor trùng với công thức đơn giản nhất.', answer: true },
+                    { text: 'd) Trong một phân tử camphor có tổng cộng 27 nguyên tử.', answer: true }
+                ],
+                explanation: 'C = 152×0,7894/12 ≈ 10; H = 152×0,1053/1 ≈ 16; O = 152×0,1053/16 ≈ 1 → C10H16O (tổng 27 nguyên tử). Cả 4 ý đều đúng.'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 9', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 9. Xét nội dung thuyết cấu tạo hóa học và cách biểu diễn công thức cấu tạo:',
+                statements: [
+                    { text: 'a) Trong phân tử hợp chất hữu cơ, các nguyên tử liên kết với nhau theo đúng hóa trị và theo một trật tự xác định.', answer: true },
+                    { text: 'b) Khi thay đổi thứ tự liên kết giữa các nguyên tử trong phân tử sẽ tạo ra một hợp chất mới có tính chất khác.', answer: true },
+                    { text: 'c) Công thức cấu tạo đầy đủ biểu diễn tất cả các nguyên tử và liên kết giữa chúng trong phân tử.', answer: true },
+                    { text: 'd) Trong công thức khung phân tử, người ta biểu diễn rõ tất cả các nguyên tử hydrogen liên kết với carbon.', answer: false }
+                ],
+                explanation: 'd) Sai vì trong công thức khung phân tử, người ta lược bỏ các nguyên tử C và H liên kết với C.'
+            },
+            {
+                type: 'tf', part: 'Phần II', ref: 'Phần II - Câu 10', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 10. Cho các chất: (1) CH3–CH2–CH2–CH3; (2) CH3–CH(CH3)–CH3; (3) CH3–CH2–OH; (4) CH3–O–CH3; (5) CH3–CH2–CH2–OH.',
+                statements: [
+                    { text: 'a) Hai chất (1) và (2) là đồng phân mạch carbon của nhau.', answer: true },
+                    { text: 'b) Hai chất (3) và (4) là đồng phân vị trí nhóm chức của nhau.', answer: false },
+                    { text: 'c) Hai chất (3) và (5) là đồng đẳng của nhau vì hơn kém nhau một nhóm CH2 và có tính chất hóa học tương tự nhau.', answer: true },
+                    { text: 'd) Cả 5 chất trên đều có mạch carbon không phân nhánh.', answer: false }
+                ],
+                explanation: 'b) Sai vì (3) và (4) là đồng phân loại nhóm chức (alcohol và ether). d) Sai vì chất (2) có mạch nhánh.'
+            },
+
+            // ---------- PHẦN III: 10 CÂU TRẢ LỜI NGẮN ----------
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 1', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 1. Cho các chất sau: CH4, CO, C2H4, Na2CO3, CH3COOH, CaC2, C6H5NH2, KCN, C2H5Cl. Có bao nhiêu hợp chất hữu cơ trong dãy các chất trên?',
+                answer: '5',
+                explanation: '5 hợp chất hữu cơ gồm: CH4, C2H4, CH3COOH, C6H5NH2, C2H5Cl.'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 2', topic: 'Khái niệm & Đặc điểm HCHC',
+                question: 'Câu 2. Cho các chất sau: C2H6, CH3OH, C6H6, CH2=CH–Cl, CH3COOC2H5, C4H10, C6H12O6. Có bao nhiêu chất thuộc loại dẫn xuất của hydrocarbon?',
+                answer: '4',
+                explanation: '4 dẫn xuất của hydrocarbon gồm: CH3OH, CH2=CH–Cl, CH3COOC2H5, C6H12O6.'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 3', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 3. Glutamic acid có công thức cấu tạo: HOOC–CH2–CH2–CH(NH2)–COOH. Trong một phân tử glutamic acid có bao nhiêu nhóm chức carboxyl (–COOH)?',
+                answer: '2',
+                explanation: 'Có 2 nhóm carboxyl (–COOH) ở hai đầu mạch phân tử.'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 4', topic: 'Nhóm chức & Phổ hồng ngoại (IR)',
+                question: 'Câu 4. Nhóm C=O (ketone) hấp thụ ở 1715 – 1666 cm⁻¹. Cho phổ IR của acetophenone (C6H5COCH3) có các tín hiệu tại 3067 cm⁻¹, 1686 cm⁻¹, 1455 cm⁻¹, 1270 cm⁻¹. Giá trị số sóng (cm⁻¹) đặc trưng cho nhóm C=O trên phổ này là bao nhiêu?',
+                answer: '1686',
+                explanation: 'Chỉ có giá trị 1686 cm⁻¹ nằm trong khoảng đặc trưng 1715 – 1666 cm⁻¹ của nhóm C=O (ketone).'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 5', topic: 'Tách biệt & Tinh chế HCHC',
+                question: 'Câu 5. Cho các quá trình thực tế sau: (1) Nấu rượu gạo thủ công; (2) Làm muối từ nước biển; (3) Ngâm rượu thuốc; (4) Chưng cất tinh dầu sả bằng hơi nước; (5) Làm đường cát từ nước mía. Có bao nhiêu quá trình áp dụng phương pháp chưng cất?',
+                answer: '2',
+                explanation: '2 quá trình áp dụng chưng cất là (1) Nấu rượu gạo thủ công và (4) Chưng cất tinh dầu sả bằng hơi nước.'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 6', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 6. Hợp chất hữu cơ X có: 52,17% C; 13,04% H và 34,79% O. Trên phổ MS có pic ion phân tử [M+] ở m/z = 46. Tổng số nguyên tử trong một phân tử X là bao nhiêu?',
+                answer: '9',
+                explanation: 'C = 46×0,5217/12 = 2; H = 46×0,1304/1 = 6; O = 46×0,3479/16 = 1 → C2H6O. Tổng số nguyên tử = 2 + 6 + 1 = 9.'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 7', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 7. Vitamin C gồm 40,90% C; 4,55% H và 54,55% O. Biết phân tử khối của vitamin C bằng 176. Số nguyên tử carbon (C) có trong một phân tử vitamin C là bao nhiêu?',
+                answer: '6',
+                explanation: 'Số nguyên tử C = (176 × 40,90%) / 12 ≈ 6.'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 8', topic: 'Công thức phân tử & Phổ khối (MS)',
+                question: 'Câu 8. Hợp chất hữu cơ Y có công thức đơn giản nhất là CH2O. Tỉ khối hơi của Y so với khí nitrogen (N2) bằng 3,214 (lấy M_Y làm tròn đến số nguyên). Số nguyên tử oxygen (O) trong một phân tử Y là bao nhiêu?',
+                answer: '3',
+                explanation: 'M_Y = 3,214 × 28 ≈ 90. (CH2O)n = 30n = 90 → n = 3 → C3H6O3 (có 3 nguyên tử O).'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 9', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 9. Có bao nhiêu đồng phân cấu tạo mạch hở ứng với công thức phân tử C5H12?',
+                answer: '3',
+                explanation: 'C5H12 có 3 đồng phân cấu tạo: pentane, isopentane và neopentane.'
+            },
+            {
+                type: 'sa', part: 'Phần III', ref: 'Phần III - Câu 10', topic: 'Cấu tạo, Đồng phân & Đồng đẳng',
+                question: 'Câu 10. Có bao nhiêu đồng phân cấu tạo ứng với công thức phân tử C4H10O (bao gồm cả alcohol và ether)?',
+                answer: '7',
+                explanation: 'C4H10O có 4 đồng phân alcohol và 3 đồng phân ether. Tổng cộng 7 đồng phân cấu tạo.'
+            }
+        ];
+
+        // State
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let topicStats = {};
+        let answered = false;
+
+        // DOM
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionCounter = document.getElementById('question-counter');
+        const partBadge = document.getElementById('part-badge');
+        const topicBadge = document.getElementById('topic-badge');
+        const scoreCorrectEl = document.getElementById('score-correct');
+        const scoreWrongEl = document.getElementById('score-wrong');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const interactionArea = document.getElementById('interaction-area');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const feedbackRef = document.getElementById('feedback-ref');
+        const nextBtn = document.getElementById('next-btn');
+
+        const optionLabels = ['A', 'B', 'C', 'D'];
+
+        function goHome() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        }
+
+        function startQuiz(mode) {
+            if (mode === 'all') activeQuestions = [...allQuestions];
+            else activeQuestions = allQuestions.filter(q => q.type === mode);
+
+            currentIndex = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            topicStats = {};
+            activeQuestions.forEach(q => {
+                if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
+                topicStats[q.topic].total++;
+            });
+
+            scoreCorrectEl.textContent = '0';
+            scoreWrongEl.textContent = '0';
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const q = activeQuestions[currentIndex];
+
+            questionCounter.textContent = `Câu ${currentIndex + 1} / ${activeQuestions.length}`;
+            partBadge.textContent = q.part;
+            topicBadge.textContent = q.topic;
+            progressBar.style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+
+            questionText.textContent = q.question;
+            feedbackBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            nextBtn.querySelector('span').textContent = currentIndex === activeQuestions.length - 1 ? 'Xem kết quả tổng kết' : 'Câu tiếp theo';
+
+            interactionArea.innerHTML = '';
+
+            if (q.type === 'mcq') {
+                const container = document.createElement('div');
+                container.className = 'space-y-3';
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 flex items-start gap-3.5 group';
+                    btn.innerHTML = `
+                        <span class="option-label w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-colors">${optionLabels[idx]}</span>
+                        <span class="text-slate-800 font-medium text-sm sm:text-base pt-1 leading-snug">${opt}</span>
+                    `;
+                    btn.addEventListener('click', () => handleMCQ(idx, container));
+                    container.appendChild(btn);
+                });
+                interactionArea.appendChild(container);
+            } else if (q.type === 'tf') {
+                const list = document.createElement('div');
+                list.className = 'space-y-3 mb-4';
+                const userTF = new Array(q.statements.length).fill(null);
+
+                q.statements.forEach((st, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'p-3.5 sm:p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    row.innerHTML = `
+                        <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug flex-1">${st.text}</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" data-idx="${idx}" data-val="true" class="tf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-emerald-400">Đúng</button>
+                            <button type="button" data-idx="${idx}" data-val="false" class="tf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-rose-400">Sai</button>
+                        </div>
+                    `;
+                    list.appendChild(row);
+                });
+
+                const checkBtn = document.createElement('button');
+                checkBtn.className = 'w-full sm:w-auto px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl shadow-md transition';
+                checkBtn.textContent = 'Kiểm tra đáp án Đúng / Sai';
+
+                list.querySelectorAll('.tf-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (answered) return;
+                        const idx = parseInt(btn.dataset.idx);
+                        const val = btn.dataset.val === 'true';
+                        userTF[idx] = val;
+                        const siblings = btn.parentElement.querySelectorAll('.tf-btn');
+                        siblings.forEach(s => {
+                            s.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white', 'border-emerald-600', 'border-rose-600');
+                            s.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                        });
+                        if (val) {
+                            btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                            btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                        } else {
+                            btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                            btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                        }
+                    });
+                });
+
+                checkBtn.addEventListener('click', () => {
+                    if (answered) return;
+                    if (userTF.includes(null)) {
+                        checkBtn.textContent = 'Vui lòng chọn Đúng/Sai cho đủ 4 ý!';
+                        setTimeout(() => { if (!answered) checkBtn.textContent = 'Kiểm tra đáp án Đúng / Sai'; }, 1800);
+                        return;
+                    }
+                    answered = true;
+                    checkBtn.classList.add('hidden');
+                    let allCorrect = true;
+                    const rows = list.children;
+                    q.statements.forEach((st, idx) => {
+                        const rowOk = userTF[idx] === st.answer;
+                        if (!rowOk) allCorrect = false;
+                        rows[idx].classList.remove('border-slate-200', 'bg-slate-50/70');
+                        rows[idx].classList.add(rowOk ? 'border-emerald-400' : 'border-rose-400', rowOk ? 'bg-emerald-50' : 'bg-rose-50');
+                        const badge = document.createElement('span');
+                        badge.className = `text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 ${st.answer ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}`;
+                        badge.textContent = `ĐA: ${st.answer ? 'Đúng' : 'Sai'}`;
+                        rows[idx].querySelector('div').appendChild(badge);
+                        rows[idx].querySelectorAll('button').forEach(b => b.disabled = true);
+                    });
+                    showFeedback(allCorrect, q, allCorrect ? 'Chính xác cả 4 ý!' : 'Có ít nhất một ý chưa chính xác.');
+                });
+
+                interactionArea.appendChild(list);
+                interactionArea.appendChild(checkBtn);
+            } else if (q.type === 'sa') {
+                const wrap = document.createElement('div');
+                wrap.className = 'flex flex-col sm:flex-row gap-3';
+                wrap.innerHTML = `
+                    <input type="text" id="sa-input" placeholder="Nhập đáp số của bạn (ví dụ: 5)..." class="flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-base font-bold text-slate-900">
+                    <button id="sa-submit" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition">Kiểm tra</button>
+                `;
+                interactionArea.appendChild(wrap);
+                const input = wrap.querySelector('#sa-input');
+                const submitBtn = wrap.querySelector('#sa-submit');
+
+                const submitSA = () => {
+                    if (answered) return;
+                    const val = input.value.trim().replace(',', '.');
+                    if (!val) return;
+                    answered = true;
+                    input.disabled = true;
+                    submitBtn.classList.add('hidden');
+                    const isCorrect = val === q.answer;
+                    input.classList.remove('border-slate-200');
+                    input.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-500', isCorrect ? 'bg-emerald-50' : 'bg-rose-50');
+                    showFeedback(isCorrect, q, isCorrect ? `Chính xác! Đáp số là ${q.answer}.` : `Chưa chính xác! Đáp số đúng là ${q.answer}.`);
+                };
+
+                submitBtn.addEventListener('click', submitSA);
+                input.addEventListener('keydown', e => { if (e.key === 'Enter') submitSA(); });
+            }
+        }
+
+        function handleMCQ(selectedIdx, container) {
+            if (answered) return;
+            answered = true;
+            const q = activeQuestions[currentIndex];
+            const isCorrect = selectedIdx === q.correct;
+            const btns = container.querySelectorAll('button');
+
+            btns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/40');
+                const label = btn.querySelector('.option-label');
+                if (idx === q.correct) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    label.classList.add('bg-emerald-600', 'text-white');
+                    label.classList.remove('bg-slate-100', 'text-slate-700');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    label.classList.add('bg-rose-600', 'text-white');
+                    label.classList.remove('bg-slate-100', 'text-slate-700');
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            showFeedback(isCorrect, q, isCorrect ? 'Chính xác! Rất tuyệt vời.' : `Chưa chính xác! Đáp án đúng là ${optionLabels[q.correct]}.`);
+        }
+
+        function showFeedback(isCorrect, q, titleText) {
+            if (isCorrect) {
+                correctCount++;
+                topicStats[q.topic].correct++;
+                scoreCorrectEl.textContent = correctCount;
+                feedbackBox.className = 'rounded-2xl p-4 sm:p-5 mb-6 border border-emerald-200 bg-emerald-50/80 text-emerald-900 fade-in';
+                feedbackIcon.innerHTML = `<div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></div>`;
+            } else {
+                wrongCount++;
+                scoreWrongEl.textContent = wrongCount;
+                feedbackBox.className = 'rounded-2xl p-4 sm:p-5 mb-6 border border-rose-200 bg-rose-50/80 text-rose-900 fade-in';
+                feedbackIcon.innerHTML = `<div class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></div>`;
+            }
+            feedbackTitle.textContent = titleText;
+            feedbackExplanation.textContent = q.explanation;
+            feedbackRef.textContent = `Dẫn chiếu: ${q.ref} • ${q.topic}`;
+            feedbackBox.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = `${correctCount}/${activeQuestions.length}`;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-wrong').textContent = wrongCount;
+
+            const pct = (correctCount / activeQuestions.length) * 100;
+            const badge = document.getElementById('result-badge');
+            const msg = document.getElementById('result-message');
+
+            if (pct >= 85) {
+                badge.className = 'inline-flex items-center justify-center w-20 h-20 rounded-full mb-4 text-4xl bg-emerald-100';
+                badge.textContent = '🏆';
+                msg.textContent = 'Xuất sắc! Bạn đã nắm rất vững kiến thức Hóa học hữu cơ trong tài liệu.';
+            } else if (pct >= 65) {
+                badge.className = 'inline-flex items-center justify-center w-20 h-20 rounded-full mb-4 text-4xl bg-indigo-100';
+                badge.textContent = '👏';
+                msg.textContent = 'Làm tốt lắm! Bạn chỉ cần xem lại một vài chuyên đề nhỏ để đạt điểm tối đa.';
+            } else {
+                badge.className = 'inline-flex items-center justify-center w-20 h-20 rounded-full mb-4 text-4xl bg-amber-100';
+                badge.textContent = '📚';
+                msg.textContent = 'Đừng nản nhé! Hãy xem lại các chuyên đề gợi ý bên dưới rồi thử sức lại.';
+            }
+
+            const breakdownEl = document.getElementById('topic-breakdown');
+            const weakListEl = document.getElementById('weak-topics-list');
+            const recBox = document.getElementById('review-recommendations');
+
+            breakdownEl.innerHTML = '';
+            weakListEl.innerHTML = '';
+            let hasWeak = false;
+
+            Object.entries(topicStats).forEach(([topic, stats]) => {
+                const topicPct = Math.round((stats.correct / stats.total) * 100);
+                let barColor = 'bg-emerald-500';
+                if (topicPct < 60) {
+                    barColor = 'bg-rose-500';
+                    hasWeak = true;
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${topic}</strong> (Đúng ${stats.correct}/${stats.total} câu - ${topicPct}%)`;
+                    weakListEl.appendChild(li);
+                } else if (topicPct < 85) {
+                    barColor = 'bg-amber-500';
+                    hasWeak = true;
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${topic}</strong> (Đúng ${stats.correct}/${stats.total} câu - ${topicPct}%) — nên củng cố thêm.`;
+                    weakListEl.appendChild(li);
+                }
+
+                const row = document.createElement('div');
+                row.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-100';
+                row.innerHTML = `
+                    <div class="flex justify-between items-center text-sm mb-1.5">
+                        <span class="font-semibold text-slate-700">${topic}</span>
+                        <span class="font-bold text-slate-800">${stats.correct}/${stats.total} (${topicPct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${topicPct}%"></div>
+                    </div>
+                `;
+                breakdownEl.appendChild(row);
+            });
+
+            recBox.classList.toggle('hidden', !hasWeak);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+    </script>
+</body>
+</html>
